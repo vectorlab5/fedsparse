@@ -1,0 +1,7 @@
+# Beijing Multi-Site Air Quality
+dataset: beijing_aq
+n_features: 12
+lookback: 96
+horizon: 24
+n_clients: 12
+controlled_sparsity: 0.3

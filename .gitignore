@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+.DS_Store
+
+# Envs
+.venv/
+venv/
+.env
+
+# Results / logs
+results/
+logs/
+*.log
+
+# Editor
+.vscode/
+.idea/

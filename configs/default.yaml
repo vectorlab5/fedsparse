@@ -1,0 +1,47 @@
+# FedSparse Default Configuration
+# Override per-dataset with ashrae.yaml, beijing_aq.yaml, etc.
+
+# Dataset
+dataset: ashrae
+data_dir: ./data
+partition: non-iid
+
+# Model Architecture
+d_model: 128
+n_ste_layers: 2      # L_STE: STE cross-attention layers
+n_enc_layers: 3      # L_enc: Transformer encoder layers
+n_heads: 8
+n_ref_points: 96     # P: reference timestamps
+lookback: 96         # L: lookback window
+horizon: 24          # H: forecast horizon
+
+# Federated Training
+method: fedsparse
+n_clients: 20
+n_rounds: 200        # R: communication rounds
+local_epochs: 5      # E: local epochs per round
+local_lr: 0.001      # η_l: local learning rate
+server_lr: 1.0       # η_g: server learning rate
+batch_size: 64
+
+# HAFA Hyperparameters
+beta: 1.0            # β: sparsity exponent in φ(s,ρ)
+gamma: 0.5           # γ: coverage exponent in φ(s,ρ)
+
+# CFC Hyperparameters
+alpha: 0.1           # α: miscoverage level (90% coverage)
+cfc_M: 100           # M: quantile bins per client
+cal_frequency: 10    # R_cal: calibration every N rounds
+
+# Sparsity
+controlled_sparsity: 0.3  # Additional random masking rate
+
+# Differential Privacy
+dp_epsilon: inf      # ε: privacy budget (inf = no DP)
+dp_delta: 0.00001    # δ: privacy parameter
+dp_clip_norm: 1.0    # C: gradient clipping norm
+
+# Experiment
+n_seeds: 5
+device: auto         # auto, cpu, or cuda
+log_dir: ./results

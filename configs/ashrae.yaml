@@ -1,0 +1,7 @@
+# ASHRAE Great Energy Predictor
+dataset: ashrae
+n_features: 4
+lookback: 96
+horizon: 24
+n_clients: 20
+controlled_sparsity: 0.3

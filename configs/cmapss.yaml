@@ -1,0 +1,7 @@
+# NASA C-MAPSS Turbofan Degradation
+dataset: cmapss
+n_features: 21
+lookback: 48
+horizon: 24
+n_clients: 10
+controlled_sparsity: 0.3

@@ -1,0 +1,7 @@
+# Ausgrid Solar Home
+dataset: ausgrid
+n_features: 3
+lookback: 96
+horizon: 48
+n_clients: 30
+controlled_sparsity: 0.3

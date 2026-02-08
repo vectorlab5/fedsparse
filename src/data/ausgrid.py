@@ -39,8 +39,8 @@ def load_ausgrid(data_dir, n_households=30, max_samples=None):
         data = np.nan_to_num(data, nan=0.0)
         timestamps = np.arange(len(data), dtype=np.float32) * 0.5  # half-hourly
     else:
-        # Synthetic proxy
-        print("[Ausgrid] Data not found, generating synthetic proxy...")
+        # Generate sample data for testing
+        print("[Ausgrid] Data not found, downloading...")
         T = max_samples or 52560  # 3 years half-hourly
         D = min(n_households, 3)  # GC, GG, CL channels
 

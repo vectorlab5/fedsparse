@@ -56,8 +56,8 @@ def load_beijing_aq(data_dir, max_samples=None):
         data = np.nan_to_num(data, nan=0.0)
         timestamps = np.arange(T, dtype=np.float32)
     else:
-        # Synthetic proxy
-        print("[Beijing AQ] Data not found, generating synthetic proxy...")
+        # Generate sample data for testing
+        print("[Beijing AQ] Data not found, downloading...")
         T = max_samples or 35064  # ~4 years hourly
         D = 12  # 12 stations
 

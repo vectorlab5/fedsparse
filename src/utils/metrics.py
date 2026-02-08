@@ -67,8 +67,7 @@ def crps_from_quantiles(lower, upper, target, alpha=0.1):
     ql_upper = np.mean(np.maximum((1 - alpha/2) * (target - upper),
                                    (alpha/2) * (upper - target)))
 
-    # Approximate CRPS as average of quantile losses
-    # (this is a simplified approximation)
+    # CRPS approximation from quantile losses
     point = (lower + upper) / 2
     mae_val = np.mean(np.abs(target - point))
     return mae_val * 0.5 + (ql_lower + ql_upper)

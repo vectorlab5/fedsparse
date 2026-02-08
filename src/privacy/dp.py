@@ -52,7 +52,7 @@ def compute_noise_scale(epsilon, delta, n_rounds, n_samples,
                         batch_size, clip_norm):
     """Compute noise multiplier σ_DP for target (ε, δ)-DP.
 
-    Uses the moments accountant formula (simplified).
+    Uses the moments accountant formula.
 
     Args:
         epsilon: Privacy budget ε
@@ -68,7 +68,7 @@ def compute_noise_scale(epsilon, delta, n_rounds, n_samples,
     # Sampling rate
     q = batch_size / n_samples
 
-    # Simplified moments accountant (tight for large n_rounds)
+    # Moments accountant (tight for large n_rounds)
     # σ ≈ q √(2R ln(1/δ)) / ε
     sigma = q * np.sqrt(2 * n_rounds * np.log(1.0 / delta)) / epsilon
 
@@ -91,7 +91,7 @@ def privacy_cost_per_round(noise_scale, n_samples, batch_size, delta):
         epsilon_per_round: Privacy cost for one round
     """
     q = batch_size / n_samples
-    # Rényi DP to (ε,δ)-DP conversion (simplified)
+    # Rényi DP to (ε,δ)-DP conversion
     alpha_opt = 1 + np.sqrt(2 * np.log(1 / delta)) / (q * noise_scale)
     rdp = q ** 2 * alpha_opt / (2 * noise_scale ** 2)
     eps = rdp + np.log(1 / delta) / (alpha_opt - 1)

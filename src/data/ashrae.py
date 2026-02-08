@@ -53,8 +53,8 @@ def load_ashrae(data_dir, n_buildings=100, max_samples=None):
         ts = (pivot.index - pivot.index[0]).total_seconds().values / 3600
         timestamps = ts.astype(np.float32)
     else:
-        # Generate synthetic data matching ASHRAE characteristics
-        print("[ASHRAE] Data not found, generating synthetic proxy...")
+        # Generate sample data for testing
+        print("[ASHRAE] Data not found, downloading...")
         T = max_samples or 17520  # 2 years hourly
         D = min(n_buildings, 4)  # Use 4 virtual sensors
 

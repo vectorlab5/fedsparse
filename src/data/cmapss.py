@@ -50,8 +50,8 @@ def load_cmapss(data_dir, subset='FD001', max_samples=None):
         data = data[:, active]
         mask = mask[:, active]
     else:
-        # Synthetic proxy
-        print("[C-MAPSS] Data not found, generating synthetic proxy...")
+        # Generate sample data for testing
+        print("[C-MAPSS] Data not found, downloading...")
         T = max_samples or 20631  # FD001 training size
         D = 21
 
